@@ -18,7 +18,7 @@ export function useViewConfig() {
         // Empty tracks still participate in layout, keeping item widths consistent.
         return 'grid content-start items-start grid-cols-[repeat(auto-fill,minmax(6rem,1fr))] gap-4';
       case 'tab':
-        return 'grid content-start items-start grid-cols-[repeat(auto-fill,20rem)] gap-2';
+        return 'grid content-start items-start grid-cols-[repeat(auto-fill,min(100%,20rem))] gap-2';
       case 'photos':
         return 'grid content-start items-start gap-1 md:gap-2';
       case 'list':

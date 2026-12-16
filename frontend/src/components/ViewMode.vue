@@ -69,6 +69,7 @@ onClickOutside(menuPopup, () => {
           'bg-[rgb(239,239,240)] dark:bg-zinc-700': settings.view === option.key,
         }"
         :title="option.label"
+        :aria-pressed="settings.view === option.key"
       >
         <component :is="option.icon" class="w-6" />
       </button>
@@ -80,6 +81,7 @@ onClickOutside(menuPopup, () => {
         class="flex items-center gap-1 p-[6px] rounded-md hover:bg-[rgb(239,239,240)] active:bg-zinc-200 dark:hover:bg-zinc-700 dark:active:bg-zinc-600"
         :class="{ 'bg-[rgb(239,239,240)] dark:bg-zinc-700': menuOpen }"
         :title="activeView?.label"
+        :aria-expanded="menuOpen"
       >
         <component :is="activeView?.icon" class="w-6" />
         <ChevronUpDownIcon class="w-4 h-4" />

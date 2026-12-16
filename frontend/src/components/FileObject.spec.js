@@ -417,6 +417,20 @@ describe('a row waiting to be moved', () => {
 });
 
 describe('the size of a folder', () => {
+  it('labels unindexed folders in column view without displaying filesystem metadata bytes', () => {
+    features.folderSizeEnabled = false;
+    mountRow({ ...FOLDER, size: 4096 }, 'tab');
+    expect(wrapper.text()).toContain('common.folder');
+    expect(wrapper.text()).not.toContain('KB');
+    expect(sizeFor).not.toHaveBeenCalled();
+  });
+
+  it('shows the modification date for a folder without a size index', () => {
+    features.folderSizeEnabled = false;
+    mountRow({ ...FOLDER, size: 4096, dateModified: '2026-12-16T12:00:00' }, 'tab');
+    expect(wrapper.text()).toContain('2026-12-16');
+  });
+
   it('is asked for by the folder"s own full path', async () => {
     mountRow(FOLDER);
 

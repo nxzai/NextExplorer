@@ -78,17 +78,17 @@ const percentLabelClass = computed(() => {
       <div class="flex items-center gap-2" :class="compact ? 'mb-0' : 'mb-1.5'">
         <div
           class="relative min-w-0 flex-1 overflow-hidden rounded-md bg-neutral-200/90 shadow-inner ring-1 ring-black/5 dark:bg-neutral-700/80 dark:ring-white/10"
-          :class="compact ? 'h-2.5' : 'h-3'"
+          :class="compact && !percentInside ? 'h-1' : 'h-3'"
         >
           <div
             class="h-full rounded-md shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] transition-[width] duration-500 ease-out"
             :style="fillStyle"
           ></div>
           <span
-            v-if="percentInside || compact"
+            v-if="percentInside"
             :class="[
               'absolute inset-0 flex items-center justify-center font-semibold leading-none tabular-nums',
-              compact ? 'text-[0.58rem]' : 'text-[0.65rem]',
+              'text-[0.65rem]',
               percentLabelClass,
             ]"
           >
@@ -96,8 +96,8 @@ const percentLabelClass = computed(() => {
           </span>
         </div>
         <span
-          v-if="!percentInside && !compact"
-          class="shrink-0 text-xs font-medium tabular-nums text-neutral-600 dark:text-neutral-300"
+          v-if="!percentInside"
+          class="shrink-0 text-xs leading-none font-medium tabular-nums text-neutral-600 dark:text-neutral-300"
         >
           {{ percentLabel }}
         </span>

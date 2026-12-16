@@ -518,10 +518,12 @@ if (isTouchDevice.value) {
           </template>
         </div>
         <p class="text-xs text-stone-400">
-          <FolderSizeLabel v-if="showFolderSize" :entry="folderSizeEntry" />
-          <template v-else>{{
-            isOutsideLink ? t('links.outside') : formatBytes(item.size)
+          <template v-if="isOutsideLink">{{ t('links.outside') }}</template>
+          <FolderSizeLabel v-else-if="showFolderSize" :entry="folderSizeEntry" />
+          <template v-else-if="isDirectory">{{
+            item.dateModified ? formatDate(item.dateModified) : t('common.folder')
           }}</template>
+          <template v-else>{{ formatBytes(item.size) }}</template>
         </p>
       </div>
     </div>

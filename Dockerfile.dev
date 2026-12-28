@@ -14,7 +14,7 @@ RUN apk add --no-cache curl libarchive-tools \
   && bsdtar -xJf /tmp/7z.tar.xz -C /tmp/7z \
   && install -m 0755 "$(find /tmp/7z -type f -name 7zzs -print -quit)" /out/7z
 
-FROM node:24.21-alpine3.24
+FROM node:24.24-alpine3.24
 
 WORKDIR /repo
 ENV NODE_ENV=development
